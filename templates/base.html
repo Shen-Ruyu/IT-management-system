@@ -4,7 +4,7 @@
 	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
 	<meta charset="utf-8">
 	<title>{% block title %}RGA IT Department | Dashboard{% endblock %}</title>
-	<link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='img/logo/favicon.ico') }}">
+	<link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='img/logo/rga_logo_rgb_red_wht.png') }}">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
 	<meta name="description" content="">
 	<meta name="author" content="">
@@ -23,6 +23,14 @@
 	<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='js/fullcalendar/fullcalendar.min.css') }}" />
 	<!-- GRITTER -->
 	<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='js/gritter/css/jquery.gritter.css') }}" />
+	<!-- DATE RANGE PICKER -->
+	<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='js/bootstrap-daterangepicker/daterangepicker-bs3.css') }}" />
+	<!-- DATA TABLES -->
+	<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='js/datatables/media/css/jquery.dataTables.min.css') }}" />
+	<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='js/datatables/media/assets/css/datatables.min.css') }}" />
+	<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='js/datatables/extras/TableTools/media/css/TableTools.min.css') }}" />
+	<!-- DROPZONE -->
+	<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='js/dropzone/dropzone.min.css') }}" />
 	<!-- FONTS -->
 	<link href='http://fonts.useso.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
 </head>
@@ -33,7 +41,7 @@
 				<div class="navbar-brand">
 					<!-- COMPANY LOGO -->
 					<a href="https://www.rgare.com/global-presence/asia-pacific/china/china-chinese">
-						<img src="{{ url_for('static', filename='img/logo/RGA.png') }}" alt="Admin Logo" class="img-responsive" height="30" width="120">
+						<img src="{{ url_for('static', filename='img/logo/rga-logo.png') }}" alt="Admin Logo" class="img-responsive" height="30" width="100">
 					</a>
 					<!-- /COMPANY LOGO -->
 					<!-- TEAM STATUS FOR MOBILE -->
@@ -146,175 +154,93 @@
 	<!--/HEADER -->
 	<!-- PAGE -->
 	<section id="page">
-				<!-- SIDEBAR -->
-				<div id="sidebar" class="sidebar">
-					<div class="sidebar-menu nav-collapse">
-						<div class="divide-20"></div>
-						<!-- SEARCH BAR -->
-						<div id="search-bar">
-							<input class="search" type="text" placeholder="Search"><i class="fa fa-search search-icon"></i>
-						</div>
-						<!-- /SEARCH BAR -->
-						
-						<!-- SIDEBAR QUICK-LAUNCH -->
-						<!-- <div id="quicklaunch" -->
-						<!-- /SIDEBAR QUICK-LAUNCH -->
-						
-						<!-- SIDEBAR MENU -->
-						<ul>
-							<li class="active">
-								<a href="{{ url_for('home') }}">
-								<i class="fa fa-tachometer fa-fw"></i> <span class="menu-text">Dashboard</span>
-								<span class="selected"></span>
-								</a>					
-							</li>
-							<li class="has-sub">
-								<a href="javascript:;" class="">
-								<i class="fa fa-desktop fa-fw"></i> <span class="menu-text">IT</span>
-								<span class="arrow"></span>
-								</a>
-								<ul class="sub">
-									<li><a class="" href="simple_table.html"><span class="sub-menu-text">Simple Tables</span></a></li>
-									<li><a class="" href="dynamic_tables.html"><span class="sub-menu-text">Dynamic Tables</span></a></li>
-									<li><a class="" href="jqgrid_plugin.html"><span class="sub-menu-text">jqGrid Plugin</span></a></li>
-								</ul>
-							</li>
-							<li><a class="" href="inbox.html"><i class="fa fa-envelope-o fa-fw"></i> <span class="menu-text">Inbox</span></a></li>
-							<li class="has-sub">
-								<a href="javascript:;" class="">
-								<i class="fa fa-table fa-fw"></i> <span class="menu-text">Tables</span>
-								<span class="arrow"></span>
-								</a>
-								<ul class="sub">
-									<li><a class="" href="simple_table.html"><span class="sub-menu-text">Simple Tables</span></a></li>
-									<li><a class="" href="dynamic_tables.html"><span class="sub-menu-text">Dynamic Tables</span></a></li>
-									<li><a class="" href="jqgrid_plugin.html"><span class="sub-menu-text">jqGrid Plugin</span></a></li>
-								</ul>
-							</li>
-							<li class="has-sub">
-								<a href="javascript:;" class="">
-								<i class="fa fa-bookmark-o fa-fw"></i> <span class="menu-text">UI Features</span>
-								<span class="arrow"></span>
-								</a>
-								<ul class="sub">
-									<li><a class="" href="elements.html"><span class="sub-menu-text">Elements</span></a></li><li><a class="" href="notifications.html"><span class="sub-menu-text">Hubspot Notifications</span></a></li>
-									<li><a class="" href="buttons_icons.html"><span class="sub-menu-text">Buttons & Icons</span></a></li>
-									<li><a class="" href="sliders_progress.html"><span class="sub-menu-text">Sliders & Progress</span></a></li>
-									<li><a class="" href="typography.html"><span class="sub-menu-text">Typography</span></a></li>
-									<li><a class="" href="tabs_accordions.html"><span class="sub-menu-text">Tabs & Accordions</span></a></li>
-									<li><a class="" href="treeview.html"><span class="sub-menu-text">Treeview</span></a></li>
-									<li><a class="" href="nestable_lists.html"><span class="sub-menu-text">Nestable Lists</span></a></li>
-									<li class="has-sub-sub">
-										<a href="javascript:;" class=""><span class="sub-menu-text">Third Level Menu</span>
-										<span class="arrow"></span>
-										</a>
-										<ul class="sub-sub">
-											<li><a class="" href="#"><span class="sub-sub-menu-text">Item 1</span></a></li>
-											<li><a class="" href="#"><span class="sub-sub-menu-text">Item 2</span></a></li>
-										</ul>
-									</li>
-								</ul>
-							</li>
-							<li class="has-sub">
-								<a href="javascript:;" class="">
-								<i class="fa fa-pencil-square-o fa-fw"></i> <span class="menu-text">Form Elements</span>
-								<span class="arrow"></span>
-								</a>
-								<ul class="sub">
-									<li><a class="" href="forms.html"><span class="sub-menu-text">Forms</span></a></li>
-									<li><a class="" href="wizards_validations.html"><span class="sub-menu-text">Wizards & Validations</span></a></li>
-									<li><a class="" href="rich_text_editors.html"><span class="sub-menu-text">Rich Text Editors</span></a></li>
-									
-									<li><a class="" href="dropzone_file_upload.html"><span class="sub-menu-text">Dropzone File Upload</span></a></li>
-								</ul>
-							</li>
-							<li><a class="" href="widgets_box.html"><i class="fa fa-th-large fa-fw"></i> <span class="menu-text">Widgets & Box</span></a></li>
-							<li class="has-sub">
-								<a href="javascript:;" class="">
-								<i class="fa fa-bar-chart-o fa-fw"></i> <span class="menu-text">Visual Charts</span>
-								<span class="arrow"></span>
-								</a>
-								<ul class="sub">
-									<li><a class="" href="flot_charts.html"><span class="sub-menu-text">Flot Charts</span></a></li>
-									<li><a class="" href="xcharts.html"><span class="sub-menu-text">xCharts</span></a></li>
-									
-									<li><a class="" href="others.html"><span class="sub-menu-text">Others</span></a></li>
-								</ul>
-							</li>
-							<li class="has-sub">
-								<a href="javascript:;" class="">
-								<i class="fa fa-columns fa-fw"></i> <span class="menu-text">Layouts</span>
-								<span class="arrow"></span>
-								</a>
-								<ul class="sub">
-									<li><a class="" href="mini_sidebar.html"><span class="sub-menu-text">Mini Sidebar</span></a></li>
-									<li><a class="" href="fixed_header.html"><span class="sub-menu-text">Fixed Header</span></a></li>
-									
-									<li><a class="" href="fixed_header_sidebar.html"><span class="sub-menu-text">Fixed Header & Sidebar</span></a></li>
-								</ul>
-							</li>
-							<li><a class="" href="calendar.html"><i class="fa fa-calendar fa-fw"></i> 
-								<span class="menu-text">Calendar 
-									<span class="tooltip-error pull-right" title="" data-original-title="3 New Events">
-										<span class="label label-success">Test</span>
-									</span>
-								</span>
-								</a>
-							</li>
-							<li class="has-sub">
-								<a href="javascript:;" class="">
-								<i class="fa fa-map-marker fa-fw"></i> <span class="menu-text">Maps</span>
-								<span class="arrow"></span>
-								</a>
-								<ul class="sub">
-									<li><a class="" href="google_maps.html"><span class="sub-menu-text">Google Maps</span></a></li>
-									<li><a class="" href="vector_maps.html"><span class="sub-menu-text">Vector Maps</span></a></li>
-								</ul>
-							</li>
-							<li><a class="" href="gallery.html"><i class="fa fa-picture-o fa-fw"></i> <span class="menu-text">Gallery</span></a></li>
-							<li class="has-sub">
-								<a href="javascript:;" class="">
-								<i class="fa fa-file-text fa-fw"></i> <span class="menu-text">More Pages</span>
-								<span class="arrow"></span>
-								</a>
-								<ul class="sub">
-									<li><a class="" href="login.html"><span class="sub-menu-text">Login & Register Option 1</span></a></li><li><a class="" href="login_bg.html"><span class="sub-menu-text">Login & Register Option 2</span></a></li>
-									<li><a class="" href="user_profile.html"><span class="sub-menu-text">User profile</span></a></li>
-									
-									<li><a class="" href="chats.html"><span class="sub-menu-text">Chats</span></a></li>
-									<li><a class="" href="todo_timeline.html"><span class="sub-menu-text">Todo & Timeline</span></a></li>
-									<li><a class="" href="address_book.html"><span class="sub-menu-text">Address Book</span></a></li>
-									
-									<li><a class="" href="pricing.html"><span class="sub-menu-text">Pricing</span></a></li>
-									<li><a class="" href="invoice.html"><span class="sub-menu-text">Invoice</span></a></li>
-									<li><a class="" href="orders.html"><span class="sub-menu-text">Orders</span></a></li>
-								</ul>
-							</li>
-							<li class="has-sub">
-								<a href="javascript:;" class="">
-								<i class="fa fa-briefcase fa-fw"></i> <span class="menu-text">Other Pages <span class="badge pull-right">9</span></span>
-								<span class="arrow"></span>
-								</a>
-								<ul class="sub">
-									<li><a class="" href="search_results.html"><span class="sub-menu-text">Search Results</span></a></li>
-									<li><a class="" href="email_templates.html"><span class="sub-menu-text">Email Templates</span></a></li>
-									
-									<li><a class="" href="error_404.html"><span class="sub-menu-text">Error 404 Option 1</span></a></li><li><a class="" href="error_404_2.html"><span class="sub-menu-text">Error 404 Option 2</span></a></li><li><a class="" href="error_404_3.html"><span class="sub-menu-text">Error 404 Option 3</span></a></li>
-									<li><a class="" href="error_500.html"><span class="sub-menu-text">Error 500 Option 1</span></a></li><li><a class="" href="error_500_2.html"><span class="sub-menu-text">Error 500 Option 2</span></a></li>
-									<li><a class="" href="faq.html"><span class="sub-menu-text">FAQ</span></a></li>
-									<li><a class="" href="blank_page.html"><span class="sub-menu-text">Blank Page</span></a></li>
-								</ul>
-							</li>
-						</ul>
-						<!-- /SIDEBAR MENU -->
-					</div>
+		<!-- SIDEBAR -->
+		<div id="sidebar" class="sidebar">
+			<div class="sidebar-menu nav-collapse">
+				<div class="divide-20"></div>
+				<!-- SEARCH BAR -->
+				<div id="search-bar">
+					<input class="search" type="text" placeholder="Search"><i class="fa fa-search search-icon"></i>
 				</div>
-				<!-- /SIDEBAR -->
-		<div id="main-content">
-		{% block content %}{% endblock %}
+				<!-- /SEARCH BAR -->		
+				<!-- SIDEBAR QUICK-LAUNCH -->
+				<!-- <div id="quicklaunch" -->
+				<!-- /SIDEBAR QUICK-LAUNCH -->
+				<!-- SIDEBAR MENU -->
+				<ul>
+					<li class="{% if active_page == 'home' %}active{% endif %}">
+						<a href="{{ url_for('home') }}">
+						<i class="fa fa-home fa-fw"></i> <span class="menu-text">Home</span>
+						<span class="selected"></span>
+						</a>					
+					</li>
+					<li class="has-sub {% if active_page == 'assets' %}active{% endif %}">
+						<a href="javascript:;" class="">
+						<i class="fa fa-table fa-fw"></i> <span class="menu-text">IT Assets</span>
+						<span class="arrow"></span>
+						</a>
+						<ul class="sub">
+							<li class="{% if active_page_sub == 'computer' %}current{% endif %}"><a class="" href="{{ url_for('computertables') }}"><span class="sub-menu-text">Computers</span></a></li>
+							<li class="{% if active_page_sub == 'deskphone' %}current{% endif %}"><a class="" href="{{ url_for('deskphonetables') }}"><span class="sub-menu-text">Deskphones</span></a></li>
+							<li class="{% if active_page_sub == 'meetingroom' %}current{% endif %}"><a class="" href="{{ url_for('meetingrooms') }}"><span class="sub-menu-text">Meeting Rooms</span></a></li>
+						</ul>
+					</li>
+					<li class="has-sub {% if active_page == 'tools' %}active{% endif %}">
+						<a href="javascript:;" class="">
+						<i class="fa fa-wrench fa-fw"></i> <span class="menu-text">Tools</span>
+						<span class="arrow"></span>
+						</a>
+						<ul class="sub">
+							<li class="{% if active_page_sub == 'vulnerability' %}current{% endif %}"><a class="" href="{{ url_for('vulnerability') }}"><span class="sub-menu-text">Vulnerability Summary</span></a></li>
+						</ul>
+					</li>
+					<li class="has-sub">
+						<a href="javascript:;" class="">
+						<i class="fa fa-rocket fa-fw"></i> <span class="menu-text">Quick Reach</span>
+						<span class="arrow"></span>
+						</a>
+						<ul class="sub">
+							<li><a class="" href="https://rga.service-now.com/now/nav/ui/classic/params/target/home.do"><span class="sub-menu-text">New Call</span></a></li>
+							<li><a class="" href="http://10.17.112.2:81/login.aspx"><span class="sub-menu-text">Lansweeper</span></a></li>
+							<li><a class="" href="https://us1pa102526.rgare.net/app2/#/login"><span class="sub-menu-text">ZIRO</span></a></li>
+							<li><a class="" href="https://cn-northwest-1.signin.amazonaws.cn/oauth?response_type=code&client_id=arn%3Aaws-cn%3Aiam%3A%3A103434647164%3Auser%2Fportal-aws-auth&redirect_uri=https%3A%2F%2Fcn-northwest-1.console.amazonaws.cn%2Fbilling%2Fhome%3Fregion%3Dcn-northwest-1%26state%3DhashArgs%2523%252Fbills%26isauthcode%3Dtrue&forceMobileLayout=0&forceMobileApp=0&code_challenge=2Vlygdl6slg3woKoOjRlhTdQVaJD1pFshVOiDCyfzmY&code_challenge_method=SHA-256"><span class="sub-menu-text">Amazon Web Service</span></a></li>
+							<li><a class="" href="https://www.dell.com/support/home/zh-cn?msockid=099bd70bc68164ac32d4c114c7dc6557"><span class="sub-menu-text">Dell Support</span></a></li>
+						</ul>
+					</li>
+					<li class="{% if active_page == 'chat' %}active{% endif %}">
+						<a href="{{ url_for('chat') }}">
+						<i class="fa fa-comments fa-fw"></i> <span class="menu-text">Chat RGA 
+							<span class="tooltip-error pull-right" title="" data-original-title="3 New Events">
+								<span class="label label-danger">Test</span>
+							</span></span>
+						<span class="selected"></span>
+						</a>					
+					</li>
+					<li class="{% if active_page == 'about' %}active{% endif %}">
+						<a href="{{ url_for('about') }}">
+						<i class="fa fa-file-text fa-fw"></i> <span class="menu-text">About</span>
+						<span class="selected"></span>
+						</a>					
+					</li>
+				</ul>
+				<!-- /SIDEBAR MENU -->
+			</div>
 		</div>
+		<!-- /SIDEBAR -->
+		<div id="main-content">
+			{% block content %}{% endblock %}
+		</div>
+		<footer style="text-align: center; margin-top: 15px; color: #888;">
+			<hr>
+			<p> © 2025 RGA Reinsurance Company Shanghai Branch.</p>
+		</footer>
 	</section>
 	<!--/PAGE -->
+	<style>
+		.table td, .table th {
+			vertical-align: middle !important;
+		}
+	</style>
 	<!-- JAVASCRIPTS -->
 	<!-- Placed at the end of the document so the pages load faster -->
 	<!-- JQUERY -->
@@ -328,8 +254,7 @@
 	<script src="{{ url_for('static', filename='js/bootstrap-daterangepicker/daterangepicker.min.js') }}"></script>
 	<!-- SLIMSCROLL -->
 	<script type="text/javascript" src="{{ url_for('static', filename='js/jQuery-slimScroll-1.3.0/jquery.slimscroll.min.js') }}"></script>
-	<!-- SLIMSCROLL -->
-	<script type="text/javascript" src="{{ url_for('static', filename='js/jQuery-slimScroll-1.3.0/jquery.slimscroll.min.js') }}"></script><script type="text/javascript" src="{{ url_for('static', filename='js/jQuery-slimScroll-1.3.0/slimScrollHorizontal.min.js') }}"></script>
+	<script type="text/javascript" src="{{ url_for('static', filename='js/jQuery-slimScroll-1.3.0/slimScrollHorizontal.min.js') }}"></script>
 	<!-- BLOCK UI -->
 	<script type="text/javascript" src="{{ url_for('static', filename='js/jQuery-BlockUI/jquery.blockUI.min.js') }}"></script>
 	<!-- SPARKLINES -->
@@ -355,14 +280,27 @@
 	<script type="text/javascript" src="{{ url_for('static', filename='js/jQuery-Cookie/jquery.cookie.min.js') }}"></script>
 	<!-- GRITTER -->
 	<script type="text/javascript" src="{{ url_for('static', filename='js/gritter/js/jquery.gritter.min.js') }}"></script>
+	<!-- DATA TABLES -->
+	<script type="text/javascript" src="{{ url_for('static', filename='js/datatables/media/js/jquery.dataTables.min.js') }}"></script>
+	<script type="text/javascript" src="{{ url_for('static', filename='js/datatables/media/assets/js/datatables.min.js') }}"></script>
+	<script type="text/javascript" src="{{ url_for('static', filename='js/datatables/extras/TableTools/media/js/TableTools.min.js') }}"></script>
+	<script type="text/javascript" src="{{ url_for('static', filename='js/datatables/extras/TableTools/media/js/ZeroClipboard.min.js') }}"></script>
+	<!-- ONHOVER -->
+	<script type="text/javascript" src="{{ url_for('static', filename='js/bootstrap-onhover/twitter-bootstrap-hover-dropdown.min.js') }}"></script>
+	<!-- BOOTSTRAP SWITCH -->
+	<script type="text/javascript" src="{{ url_for('static', filename='js/bootstrap-switch/bootstrap-switch.min.js') }}"></script>
+	<!-- DROPZONE -->
+	<script type="text/javascript" src="{{ url_for('static', filename='js/dropzone/dropzone.min.css') }}"></script>
 	<!-- CUSTOM SCRIPT -->
 	<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+	{% block script %}
 	<script>
 		jQuery(document).ready(function() {		
 			App.setPage("index");  //Set current page
 			App.init(); //Initialise plugins and elements
 		});
 	</script>
+	{% endblock %}
 	<!-- /JAVASCRIPTS -->
 </body>
 </html>

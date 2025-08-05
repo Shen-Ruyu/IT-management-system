@@ -1,0 +1,358 @@
+﻿{% extends "base.html" %}
+
+{% block title %}RGA IT Department | Computers{% endblock %}
+
+{% block content %}
+<!-- SAMPLE BOX CONFIGURATION MODAL FORM-->
+<div class="modal fade" id="box-config" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+		<div class="modal-header">
+			<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+			<h4 class="modal-title">Box Settings</h4>
+		</div>
+		<div class="modal-body">
+			There is nothing. ^v^
+		</div>
+		<div class="modal-footer">
+			<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+			<button type="button" class="btn btn-primary">Save changes</button>
+		</div>
+		</div>
+	</div>
+</div>
+<!-- /SAMPLE BOX CONFIGURATION MODAL FORM-->
+<div class="container">
+	<div class="row">
+		<div id="content" class="col-lg-12">
+			<!-- PAGE HEADER-->
+			<div class="row">
+				<div class="col-sm-12">
+					<div class="page-header">
+						<!-- STYLER -->
+						<!-- /STYLER -->
+						<!-- BREADCRUMBS -->
+						<ul class="breadcrumb">
+							<li>
+								<i class="fa fa-home"></i>
+								<a href="{{ url_for('home') }}">Home</a>
+							</li>
+							<li>
+								<a href="#">IT Assets</a>
+							</li>
+							<li>Computers</li>
+						</ul>
+						<!-- /BREADCRUMBS -->
+						<div class="clearfix">
+							<h3 class="content-title pull-left">Computers</h3>
+						</div>
+						<div class="description">Computer statistics of Shanghai and Beijing</div>
+					</div>
+				</div>
+			</div>
+			<!-- /PAGE HEADER -->
+			<div class="box-body big">
+				<div class="btn-toolbar">
+					<div class="btn-group dropdown">
+						<button class="btn  btn-default dropdown-toggle" data-toggle="dropdown">
+							Location
+							<span class="caret"></span>
+						</button>
+						<ul class="dropdown-menu context">
+							<li>
+								<a href="{{ url_for('computertables', location='sha_pc') }}">Shanghai</a>
+							</li>
+							<li>
+								<a href="{{ url_for('computertables', location='bej_pc') }}">Beijing</a>
+							</li>
+						</ul>
+					</div>
+					<button class="btn btn-danger" data-toggle="modal" data-target="#addModal"><i class="fa fa-plus"></i> Add</button>
+					<a href="{{ url_for('export_excel') }}"><button class="btn btn-success"><i class="fa fa-sign-out"></i> Export</button></a>
+				</div>
+			</div> 
+			<div class="separator"></div>
+			<!-- DATA TABLES -->
+			<div class="row" id="sha_section">
+				<div class="col-md-12">
+					<!-- BOX -->
+					<div class="box border {{ 'blue' if location == 'bej_pc' else 'pink' }}">
+						<div class="box-title">
+							<h4><i class="fa fa-table"></i>{{ 'BEJ' if location == 'bej_pc' else 'SHA' }} PC Table</h4>
+							<div class="tools hidden-xs">
+								<a href="#box-config" data-toggle="modal" class="config">
+									<i class="fa fa-cog"></i>
+								</a>
+								<a href="javascript:;" class="reload">
+									<i class="fa fa-refresh"></i>
+								</a>
+								<a href="javascript:;" class="collapse">
+									<i class="fa fa-chevron-up"></i>
+								</a>
+								<a href="javascript:;" class="remove">
+									<i class="fa fa-times"></i>
+								</a>
+							</div>
+						</div>
+						<div class="box-body">
+							<table id="datatable1" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover">
+								<thead>
+									<tr>
+										<th>Computer Name</th>
+										<th>User</th>
+										<th>Type</th>
+										<th>Model</th>
+										<th>Express Service Tag</th>
+										<th>Serial Number</th>
+										<th>Purchase Date</th>
+										<th>Warranty Date</th>
+										<th>Status</th>
+										<th>Assests Number</th>
+										<th>Operate</th>
+									</tr>
+								</thead>
+								<tbody id="table-body">
+									{% for row in display_data %}
+									<tr class ="gradeA">
+										<td>{{ row['computer_name'] if row['computer_name'] else ''}}</td>
+										<td>{{ row['user'] if row['user'] else ''}}</td>
+										<td>{{ row['type'] if row['type'] else ''}}</td>
+										<td>{{ row['model'] if row['model'] else ''}}</td>
+										<td>{{ row['express_service_tag'] if row['express_service_tag'] else ''}}</td>
+										<td>{{ row['serial_number'] if row['serial_number'] else ''}}</td>
+										<td>{{ row['purchase_date'] if row['purchase_date'] else ''}}</td>
+										<td>{{ row['warranty_date'] if row['warranty_date'] else ''}}</td>
+										<td>{{ row['status'] if row['status'] else '' }}</td>
+										<td>{{ row['assests_number'] if row['assests_number'] else ''}}</td>
+										<td><button class="btn btn-xs btn-info edit-btn"
+											data-table="{{ 'bej_pc' if location == 'bej_pc' else 'sha_pc' }}"
+											data-computer_name="{{ row['computer_name'] }}" 
+											data-user="{{ row['user'] }}"
+											data-type="{{ row['type'] }}"
+											data-model="{{ row['model'] }}"
+											data-tag="{{ row['express_service_tag'] }}"
+											data-serial_number="{{ row['serial_number'] }}"
+											data-purchase_date="{{ row['purchase_date'] }}"
+											data-warranty_date="{{ row['warranty_date'] }}"
+											data-status="{{ row['status'] }}"
+											data-assets_number="{{ row['assests_number'] }}"><i class="fa fa-pencil-square-o"></i> Edit</button></td>
+									</tr>
+									{% endfor %}
+								</tbody>
+							</table>
+						</div>
+					</div>
+					<!-- /BOX -->
+				</div>
+			</div>
+			<!-- /DATA TABLES -->
+			<div class="footer-tools">
+				<span class="go-top">
+					<i class="fa fa-chevron-up"></i> Top
+				</span>
+			</div>
+		</div><!-- /CONTENT-->
+	</div>
+</div>
+<!-- MODAL BOX -->
+<div class="modal fade" id="addModal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel">
+    <div class="modal-dialog" role="document">
+    	<form id="add-form">
+      		<div class="modal-content">
+        		<div class="modal-header">
+          			<h4 class="modal-title">Add PC Info</h4>
+        		</div>
+        		<div class="modal-body">
+					<div class="form-group">
+					<label>Location</label>
+						<select class="form-control" name="location" id="location-select">
+							<option value="sha_pc">Shanghai</option>
+							<option value="bej_pc">Beijing</option>
+						</select>
+					</div>
+					<div class="form-group">
+						<label>Computer Name</label>
+						<input type="text" name="computer_name" class="form-control" required>
+					</div>
+					<div class="form-group">
+						<label>User</label>
+						<input type="text" name="user" class="form-control">
+					</div>
+					<div class="form-group">
+						<label>Type</label>
+						<input type="text" name="type" class="form-control" required>
+					</div>
+					<div class="form-group">
+						<label>Model</label>
+						<input type="text" name="model" class="form-control" required>
+					</div>
+					<div class="form-group">
+						<label>Express Service Tag</label>
+						<input type="text" name="tag" class="form-control" required>
+					</div>
+					<div class="form-group">
+						<label>Serial Number</label>
+						<input type="text" name="serial_number" class="form-control" required>
+					</div>
+					<div class="form-group">
+						<label>Purchase Date</label>
+						<input type="date" name="purchase_date" class="form-control" required>
+					</div>
+					<div class="form-group">
+						<label>Warranty Date</label>
+						<input type="date" name="warranty_date" class="form-control" required>
+					</div>
+					<div class="form-group">
+						<label>Status</label>
+						<input type="text" name="status" class="form-control">
+					</div>
+					<div class="form-group">
+						<label>Assests Number</label>
+						<input type="text" name="assets_number" class="form-control">
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="submit" id="submit-add" class="btn btn-success">Save</button>
+					<button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>
+<div class="modal fade" id="editModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog">
+    	<form id="editForm" method="POST" action="{{ url_for('update_pc') }}" data-table="{{ location }}">
+      		<div class="modal-content">
+        		<div class="modal-header">
+          			<h4 class="modal-title">Edit PC Info</h4>
+        		</div>
+        		<div class="modal-body">
+					<input type="hidden" name="location" value="{{ location }}">
+					<div class="form-group">
+						<label>Computer Name</label>
+						<input type="text" name="computer_name" id="edit-computer_name" class="form-control" readonly>
+					</div>
+					<div class="form-group">
+						<label>User</label>
+						<input type="text" name="user" class="form-control">
+					</div>
+					<div class="form-group">
+						<label>Type</label>
+						<input type="text" name="type" class="form-control">
+					</div>
+					<div class="form-group">
+						<label>Model</label>
+						<input type="text" name="model" class="form-control">
+					</div>
+					<div class="form-group">
+						<label>Express Service Tag</label>
+						<input type="text" name="tag" class="form-control">
+					</div>
+					<div class="form-group">
+						<label>Serial Number</label>
+						<input type="text" name="serial_number" class="form-control">
+					</div>
+					<div class="form-group">
+						<label>Purchase Date</label>
+						<input type="date" name="purchase_date" class="form-control">
+					</div>
+					<div class="form-group">
+						<label>Warranty Date</label>
+						<input type="date" name="warranty_date" class="form-control">
+					</div>
+					<div class="form-group">
+						<label>Status</label>
+						<input type="text" name="status" class="form-control">
+					</div>
+					<div class="form-group">
+						<label>Assests Number</label>
+						<input type="text" name="assets_number" class="form-control">
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="submit" class="btn btn-success"> Save </button>
+					<button type="button" class="btn btn-danger" id="delete-button">Delete</button>
+					<button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>
+<!-- /MODAL BOX -->
+{% endblock %}
+
+{% block script %}
+<script>
+document.getElementById("submit-add").addEventListener("click",function(e){
+	e.preventDefault();
+	const form = document.getElementById("add-form");
+	const formData = new FormData(form);
+	fetch("/add_computer",{
+		method: "POST",
+		body: formData,
+	})
+	.then((response) => response.json())
+	.then((data) => {
+		if(data.status === "exists"){
+			alert("Add failed: This computer has existed!");
+		}else if(data.status === "success"){
+			alert("Add successfully!")
+			$('#addModal').modal('hide');
+			location.reload();
+		}else{
+			alert("Add failed!"+data.error);
+		}
+	});
+});
+
+document.getElementById("delete-button").addEventListener("click",function(){
+	if(!confirm("Are you sure you want to delete this record?")) return;
+	const recordID = document.getElementById("edit-computer_name").value;
+	const tableName = document.getElementById("editForm").dataset.table;
+	fetch("/delete_computer", {
+		method:"POST",
+		headers:{
+			"Content-Type":"application/json"
+		},
+		body:JSON.stringify({
+			computer_name: recordID,
+			location: tableName
+		})
+	})
+	.then(res => res.json())
+	.then(data => {
+		if(data.success){
+			alert("Delete successfully!");
+			$('#editModal').modal('hide');
+			location.reload();
+		} else {
+			alert("Delete failed!"+data.error);
+		}
+	});
+});
+$(document).ready(function () {
+	$('.edit-btn').click(function () {
+		const table=$(this).data("table")
+		var button = $(this);
+		$('#editForm edit-location').val(table);
+		$('#editForm input[name="computer_name"]').val(button.data('computer_name'));
+		$('#editForm input[name="user"]').val(button.data('user'));
+		$('#editForm input[name="type"]').val(button.data('type'));
+		$('#editForm input[name="model"]').val(button.data('model'));
+		$('#editForm input[name="tag"]').val(button.data('tag'));
+		$('#editForm input[name="serial_number"]').val(button.data('serial_number'));
+		$('#editForm input[name="purchase_date"]').val(button.data('purchase_date'));
+		$('#editForm input[name="warranty_date"]').val(button.data('warranty_date'));
+		$('#editForm input[name="status"]').val(button.data('status'));
+		$('#editForm input[name="assets_number"]').val(button.data('assets_number'));
+		$('#editModal').modal('show');
+	});
+});
+</script>
+<script>
+	jQuery(document).ready(function() {		
+		App.setPage("dynamic_table");  //Set current page
+		App.init(); //Initialise plugins and elements
+	});
+</script>
+{% endblock %}

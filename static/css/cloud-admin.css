@@ -8856,6 +8856,9 @@ div[data-role="editor-toolbar"] {
 .dashbox .panel-left.blue i {
   color: #70AFC4;
 }
+.dashbox .panel-left.green i {
+  color: #A8CD34;
+}
 .dashbox .panel-right {
   width: 70%;
   float: right;

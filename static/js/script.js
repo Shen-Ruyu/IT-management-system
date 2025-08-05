@@ -1203,17 +1203,24 @@ var App = function () {
 	/*	Data Tables
 	/*-----------------------------------------------------------------------------------*/
 	var handleDataTables = function () {
-		$('#datatable1').dataTable({
-				"sPaginationType": "bs_full"
-			});
+		var table1 = $('#datatable1').dataTable({
+			"sPaginationType": "bs_full"
+		});
+		// $('#datatable1_filter input').attr('placeholder', 'Search').addClass('form-control input-sm');
+		// $('#datatable1_length select').addClass('form-control input-sm');
+
 		$('#datatable2').dataTable({
-				"sPaginationType": "bs_full",
-				sDom: "<'row'<'dataTables_header clearfix'<'col-md-4'l><'col-md-8'Tf>r>>t<'row'<'dataTables_footer clearfix'<'col-md-6'i><'col-md-6'p>>>",
-                oTableTools: {
-                    aButtons: ["copy", "print", "csv", "xls", "pdf"],
-                    sSwfPath: "js/datatables/extras/TableTools/media/swf/copy_csv_xls_pdf.swf"
-                }
-			});
+			"sPaginationType": "bs_full",
+			// sDom: "<'row'<'dataTables_header clearfix'<'col-md-4'l><'col-md-8'Tf>r>>t<'row'<'dataTables_footer clearfix'<'col-md-6'i><'col-md-6'p>>>",
+			// oTableTools: {
+			//     aButtons: ["copy", "print", "csv", "xls", "pdf"],
+			//     sSwfPath: "js/datatables/extras/TableTools/media/swf/copy_csv_xls_pdf.swf"
+			// }
+		});
+		
+		// let wrapper2 = $('#datatable2').closest('.dataTables_wrapper');
+		// wrapper2.find('div[id$=_filter] input').attr('placeholder', 'Search').addClass('form-control input-sm');
+		// wrapper2.find('div[id$=_length] select').addClass('form-control input-sm');
 		$('.datatable').each(function(){
 			var datatable = $(this);
 			// SEARCH - Add the placeholder for Search and Turn this into in-line form control
@@ -2489,7 +2496,7 @@ var App = function () {
 			var msg = '';
                 msg +='<li class="animated fadeInLeft media">';
 				msg +=  '<a class="pull-right" href="#">';
-				msg +=	'<img class="media-object" alt="Generic placeholder image" src="img/chat/headshot2.jpg">';
+				msg +=	'<img class="media-object" alt="Generic placeholder image" src="static/img/chat/sun.jpg">';
 				msg +=  '</a>';
 				msg +=  '<div class="pull-right media-body chat-pop mod">';
 				msg +=	'<h4 class="media-heading">You <span class="pull-left"><abbr id="curr-time" class="timeago" title="'+curr_time+'" >'+curr_time+'</abbr> <i class="fa fa-clock-o"></i></span></h4>';
@@ -3023,11 +3030,11 @@ var App = function () {
             setTimeout(function () {
                 var unique_id = $.gritter.add({
                     // (string | mandatory) the heading of the notification
-                    title: 'Welcome to Cloud Admin!',
+                    title: 'Welcome to RGA IT Department!',
                     // (string | mandatory) the text inside the notification
-                    text: 'Cloud is a feature-rich Responsive Admin Dashboard Template with a wide array of plugins!',
+                    text: 'Trusted partner. Proven results.',
                     // (string | optional) the image to display on the left
-                    image: 'img/gritter/cloud.png',
+                    image: '/static/img/logo/rga_logo_rgb_red_wht.png',
                     // (bool | optional) if you want it to fade out on its own or just sit there
                     sticky: true,
                     // (int | optional) the time you want it to be alive for before fading out
@@ -3045,130 +3052,130 @@ var App = function () {
                 }, 12000);
             }, 2000);
 
-            setTimeout(function () {
-                var unique_id = $.gritter.add({
-                    // (string | mandatory) the heading of the notification
-                    title: 'Customize Cloud Admin!',
-                    // (string | mandatory) the text inside the notification
-                    text: 'Cloud Admin is easily customizable, lightweight and has a great User Experience.',
-                    // (string | optional) the image to display on the left
-                    image: 'img/gritter/settings.png',
-                    // (bool | optional) if you want it to fade out on its own or just sit there
-                    sticky: true,
-                    // (int | optional) the time you want it to be alive for before fading out
-                    time: '',
-                    // (string | optional) the class name you want to apply to that specific message
-                    class_name: 'my-sticky-class'
-                });
+            // setTimeout(function () {
+            //     var unique_id = $.gritter.add({
+            //         // (string | mandatory) the heading of the notification
+            //         title: 'Customize Cloud Admin!',
+            //         // (string | mandatory) the text inside the notification
+            //         text: 'Cloud Admin is easily customizable, lightweight and has a great User Experience.',
+            //         // (string | optional) the image to display on the left
+            //         image: 'img/gritter/settings.png',
+            //         // (bool | optional) if you want it to fade out on its own or just sit there
+            //         sticky: true,
+            //         // (int | optional) the time you want it to be alive for before fading out
+            //         time: '',
+            //         // (string | optional) the class name you want to apply to that specific message
+            //         class_name: 'my-sticky-class'
+            //     });
 
-                // You can have it return a unique id, this can be used to manually remove it later using
-                setTimeout(function () {
-                    $.gritter.remove(unique_id, {
-                        fade: true,
-                        speed: 'slow'
-                    });
-                }, 13000);
-            }, 8000);
+            //     // You can have it return a unique id, this can be used to manually remove it later using
+            //     setTimeout(function () {
+            //         $.gritter.remove(unique_id, {
+            //             fade: true,
+            //             speed: 'slow'
+            //         });
+            //     }, 13000);
+            // }, 8000);
 
-            setTimeout(function () {
+            // setTimeout(function () {
 
-                $.extend($.gritter.options, {
-                    position: 'top-left'
-                });
+            //     $.extend($.gritter.options, {
+            //         position: 'top-left'
+            //     });
 
-                var unique_id = $.gritter.add({
-                    position: 'top-left',
-                    // (string | mandatory) the heading of the notification
-                    title: 'Buy Cloud Admin!',
-                    // (string | mandatory) the text inside the notification
-                    text: 'Purchase Cloud Admin theme and get access to future updates at no extra cost. Buy now!',
-                    // (string | optional) the image to display on the left
-                    image: 'img/gritter/buy.png',
-                    // (bool | optional) if you want it to fade out on its own or just sit there
-                    sticky: true,
-                    // (int | optional) the time you want it to be alive for before fading out
-                    time: '',
-                    // (string | optional) the class name you want to apply to that specific message
-                    class_name: 'my-sticky-class'
-                });
+            //     var unique_id = $.gritter.add({
+            //         position: 'top-left',
+            //         // (string | mandatory) the heading of the notification
+            //         title: 'Buy Cloud Admin!',
+            //         // (string | mandatory) the text inside the notification
+            //         text: 'Purchase Cloud Admin theme and get access to future updates at no extra cost. Buy now!',
+            //         // (string | optional) the image to display on the left
+            //         image: 'img/gritter/buy.png',
+            //         // (bool | optional) if you want it to fade out on its own or just sit there
+            //         sticky: true,
+            //         // (int | optional) the time you want it to be alive for before fading out
+            //         time: '',
+            //         // (string | optional) the class name you want to apply to that specific message
+            //         class_name: 'my-sticky-class'
+            //     });
 
-                $.extend($.gritter.options, {
-                    position: 'top-right'
-                });
+            //     $.extend($.gritter.options, {
+            //         position: 'top-right'
+            //     });
 
-                // You can have it return a unique id, this can be used to manually remove it later using
-                setTimeout(function () {
-                    $.gritter.remove(unique_id, {
-                        fade: true,
-                        speed: 'slow'
-                    });
-                }, 15000);
+            //     // You can have it return a unique id, this can be used to manually remove it later using
+            //     setTimeout(function () {
+            //         $.gritter.remove(unique_id, {
+            //             fade: true,
+            //             speed: 'slow'
+            //         });
+            //     }, 15000);
 
-            }, 15000);
+            // }, 15000);
 
-            setTimeout(function () {
+            // setTimeout(function () {
 
-                $.extend($.gritter.options, {
-                    position: 'top-left'
-                });
+            //     $.extend($.gritter.options, {
+            //         position: 'top-left'
+            //     });
 
-                var unique_id = $.gritter.add({
-                    // (string | mandatory) the heading of the notification
-                    title: 'Notification',
-                    // (string | mandatory) the text inside the notification
-                    text: 'You have 6 new notifications.',
-                    // (bool | optional) if you want it to fade out on its own or just sit there
-                    sticky: true,
-                    // (int | optional) the time you want it to be alive for before fading out
-                    time: '',
-                    // (string | optional) the class name you want to apply to that specific message
-                    class_name: 'my-sticky-class'
-                });
+            //     var unique_id = $.gritter.add({
+            //         // (string | mandatory) the heading of the notification
+            //         title: 'Notification',
+            //         // (string | mandatory) the text inside the notification
+            //         text: 'You have 6 new notifications.',
+            //         // (bool | optional) if you want it to fade out on its own or just sit there
+            //         sticky: true,
+            //         // (int | optional) the time you want it to be alive for before fading out
+            //         time: '',
+            //         // (string | optional) the class name you want to apply to that specific message
+            //         class_name: 'my-sticky-class'
+            //     });
 
-                setTimeout(function () {
-                    $.gritter.remove(unique_id, {
-                        fade: true,
-                        speed: 'slow'
-                    });
-                }, 4000);
+            //     setTimeout(function () {
+            //         $.gritter.remove(unique_id, {
+            //             fade: true,
+            //             speed: 'slow'
+            //         });
+            //     }, 4000);
 
-                $.extend($.gritter.options, {
-                    position: 'top-right'
-                });
+            //     $.extend($.gritter.options, {
+            //         position: 'top-right'
+            //     });
 
-            }, 20000);
+            // }, 20000);
 
-            setTimeout(function () {
+            // setTimeout(function () {
 
-                $.extend($.gritter.options, {
-                    position: 'top-left'
-                });
+            //     $.extend($.gritter.options, {
+            //         position: 'top-left'
+            //     });
 
-                var unique_id = $.gritter.add({
-                    // (string | mandatory) the heading of the notification
-                    title: 'Inbox',
-                    // (string | mandatory) the text inside the notification
-                    text: 'You have 5 new messages in your inbox.',
-                    // (bool | optional) if you want it to fade out on its own or just sit there
-                    sticky: true,
-                    // (int | optional) the time you want it to be alive for before fading out
-                    time: '',
-                    // (string | optional) the class name you want to apply to that specific message
-                    class_name: 'my-sticky-class'
-                });
+            //     var unique_id = $.gritter.add({
+            //         // (string | mandatory) the heading of the notification
+            //         title: 'Inbox',
+            //         // (string | mandatory) the text inside the notification
+            //         text: 'You have 5 new messages in your inbox.',
+            //         // (bool | optional) if you want it to fade out on its own or just sit there
+            //         sticky: true,
+            //         // (int | optional) the time you want it to be alive for before fading out
+            //         time: '',
+            //         // (string | optional) the class name you want to apply to that specific message
+            //         class_name: 'my-sticky-class'
+            //     });
 
-                $.extend($.gritter.options, {
-                    position: 'top-right'
-                });
+            //     $.extend($.gritter.options, {
+            //         position: 'top-right'
+            //     });
 
-                setTimeout(function () {
-                    $.gritter.remove(unique_id, {
-                        fade: true,
-                        speed: 'slow'
-                    });
-                }, 4000);
+            //     setTimeout(function () {
+            //         $.gritter.remove(unique_id, {
+            //             fade: true,
+            //             speed: 'slow'
+            //         });
+            //     }, 4000);
 
-            }, 25000);
+            // }, 25000);
 	}
 	/*-----------------------------------------------------------------------------------*/
 	/*	Handles Profile Edit
@@ -3355,7 +3362,7 @@ var App = function () {
         blockUI: function (el, loaderOnTop) {
             lastBlockedUI = el;
             jQuery(el).block({
-                message: '<img src="./img/loaders/12.gif" align="absmiddle">',
+                message: '<img src="static/img/loaders/12.gif" align="absmiddle">',
                 css: {
                     border: 'none',
                     padding: '2px',
